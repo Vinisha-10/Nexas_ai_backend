@@ -9,7 +9,7 @@ from app.core.database import get_db
 from app.api.auth import get_current_user
 from app.models.models import User, Conversation, Message, Workspace
 from app.schemas.schemas import ConversationCreate, ConversationResponse, ConversationWithMessages, MessageResponse
-from app.services.ai import stream_openai_response, stream_claude_response, stream_gemini_response, stream_mock_response
+from app.services.ai import stream_groq_response, stream_gemini_response, stream_gemini_response, stream_mock_response
 from app.services.agents import AgentWorkspaceOrchestrator
 
 router = APIRouter(prefix="/chat", tags=["chat"])
@@ -157,12 +157,12 @@ def stream_chat_response(
             # General AI chat streaming based on model selection
             yield f"data: {json.dumps({'type': 'meta', 'agent': conv.model_name, 'logs': ['routing -> standard_chat']})}\n\n"
             
-            if "claude" in model:
-                generator = stream_claude_response(formatted_history, conv.model_name)
+            if "gemini" in model:
+                generator = stream_gemini_response(formatted_history, conv.model_name)
             elif "gemini" in model:
                 generator = stream_gemini_response(formatted_history, conv.model_name)
             elif "gpt" in model:
-                generator = stream_openai_response(formatted_history, conv.model_name)
+                generator = stream_groq_response(formatted_history, conv.model_name)
             else:
                 generator = stream_mock_response(formatted_history, conv.model_name)
 

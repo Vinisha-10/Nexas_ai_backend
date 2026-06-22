@@ -44,7 +44,7 @@ class Conversation(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     workspace_id = Column(Integer, ForeignKey("workspaces.id"), nullable=True)
     title = Column(String, default="New Conversation")
-    model_name = Column(String, default="GPT-4")
+    model_name = Column(String, default="Groq")
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
@@ -106,7 +106,7 @@ class Agent(Base):
     name = Column(String, nullable=False)
     description = Column(Text, nullable=True)
     system_prompt = Column(Text, nullable=False)
-    model_name = Column(String, default="GPT-4")
+    model_name = Column(String, default="Groq")
     tools = Column(JSON, default=list)  # List of enabled tools e.g., ["search", "python_sandbox"]
     memory_config = Column(JSON, default=dict)
     created_at = Column(DateTime, default=datetime.utcnow)

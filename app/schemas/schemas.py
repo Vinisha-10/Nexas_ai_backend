@@ -67,7 +67,7 @@ class MessageResponse(BaseModel):
 # --- Conversation Schemas ---
 class ConversationCreate(BaseModel):
     title: Optional[str] = "New Conversation"
-    model_name: Optional[str] = "GPT-4"
+    model_name: Optional[str] = "Groq"
     workspace_id: Optional[int] = None
 
 class ConversationResponse(BaseModel):
@@ -105,7 +105,7 @@ class AgentCreate(BaseModel):
     name: str
     description: Optional[str] = None
     system_prompt: str
-    model_name: Optional[str] = "GPT-4"
+    model_name: Optional[str] = "Groq"
     tools: Optional[List[str]] = []
     memory_config: Optional[Dict[str, Any]] = {}
     workspace_id: Optional[int] = None

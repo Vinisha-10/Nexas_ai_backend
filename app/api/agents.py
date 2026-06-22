@@ -15,7 +15,7 @@ DEFAULT_AGENTS = [
         "name": "Data Analyst Agent",
         "description": "Performs aggregations, SQL queries, and generates charts using DuckDB and Pandas.",
         "system_prompt": "You are a senior data analyst agent. You write code using Pandas, DuckDB, and NumPy to query data and output structured configurations for visualizations.",
-        "model_name": "GPT-4",
+        "model_name": "Groq",
         "tools": ["python_sandbox", "sql_query"],
         "memory_config": {"scope": "conversation"}
     },
@@ -23,7 +23,7 @@ DEFAULT_AGENTS = [
         "name": "Research Agent",
         "description": "Performs deep web searches, compiles academic briefs, and lists citation links.",
         "system_prompt": "You are a research agent. Search public documents and web references to compile summaries with source links.",
-        "model_name": "Claude-3 Opus",
+        "model_name": "Gemini 1.5 Pro",
         "tools": ["web_search", "rag_retrieval"],
         "memory_config": {"scope": "global"}
     },
@@ -31,7 +31,7 @@ DEFAULT_AGENTS = [
         "name": "Coding Agent",
         "description": "Generates clean, optimal backend and frontend scripts and explains syntax details.",
         "system_prompt": "You are an expert coding assistant. Solve algorithm problems, review syntax, and generate deployment scripts.",
-        "model_name": "GPT-4",
+        "model_name": "Groq",
         "tools": ["code_executor"],
         "memory_config": {"scope": "conversation"}
     },
@@ -47,7 +47,7 @@ DEFAULT_AGENTS = [
         "name": "Business Analyst Agent",
         "description": "Builds business cases, performs SWOT analysis, and outlines operations plans.",
         "system_prompt": "You are a business consultant. Prepare executive summaries, competitor sheets, and KPIs.",
-        "model_name": "Claude-3 Sonnet",
+        "model_name": "Gemini 1.5 Flash",
         "tools": ["web_search"],
         "memory_config": {"scope": "global"}
     }

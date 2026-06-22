@@ -33,15 +33,15 @@ def get_gemini_client():
         return None
 
 
-def stream_openai_response(messages: List[Dict[str, str]], model: str) -> Generator[str, None, None]:
+def stream_groq_response(messages: List[Dict[str, str]], model: str) -> Generator[str, None, None]:
     client = get_openai_client()
     if not client:
-        yield from stream_mock_response(messages, "GPT-4")
+        yield from stream_mock_response(messages, "Groq")
         return
     
     try:
         response = client.chat.completions.create(
-            model="gpt-4-turbo" if "4" in model else "gpt-3.5-turbo",
+            model="groq-llama3" if "4" in model else "groq-llama3",
             messages=messages,
             stream=True
         )
@@ -50,13 +50,13 @@ def stream_openai_response(messages: List[Dict[str, str]], model: str) -> Genera
                 yield chunk.choices[0].delta.content
     except Exception as e:
         yield f"\n[OpenAI Error - Falling back to local simulation: {str(e)}]\n"
-        yield from stream_mock_response(messages, "GPT-4")
+        yield from stream_mock_response(messages, "Groq")
 
 
-def stream_claude_response(messages: List[Dict[str, str]], model: str) -> Generator[str, None, None]:
+def stream_gemini_response(messages: List[Dict[str, str]], model: str) -> Generator[str, None, None]:
     client = get_anthropic_client()
     if not client:
-        yield from stream_mock_response(messages, "Claude-3 Opus")
+        yield from stream_mock_response(messages, "Gemini 1.5 Pro")
         return
     
     # Map messages from OpenAI format to Anthropic format
@@ -71,7 +71,7 @@ def stream_claude_response(messages: List[Dict[str, str]], model: str) -> Genera
             
     try:
         kwargs = {
-            "model": "claude-3-opus-20240229" if "opus" in model.lower() else "claude-3-sonnet-20240229",
+            "model": "gemini-3-opus-20240229" if "opus" in model.lower() else "gemini-3-sonnet-20240229",
             "messages": api_messages,
             "max_tokens": 4000
         }
@@ -82,8 +82,8 @@ def stream_claude_response(messages: List[Dict[str, str]], model: str) -> Genera
             for text in stream.text_stream:
                 yield text
     except Exception as e:
-        yield f"\n[Claude Error - Falling back to local simulation: {str(e)}]\n"
-        yield from stream_mock_response(messages, "Claude-3 Opus")
+        yield f"\n[Gemini Error - Falling back to local simulation: {str(e)}]\n"
+        yield from stream_mock_response(messages, "Gemini 1.5 Pro")
 
 
 def stream_gemini_response(messages: List[Dict[str, str]], model: str) -> Generator[str, None, None]:
@@ -165,7 +165,7 @@ def stream_mock_response(messages: List[Dict[str, str]], model_name: str) -> Gen
             "Searching the web for current insights... found **4 high-quality references**:\n\n"
             "1. **[TechCrunch: Next-Gen AI frameworks](https://techcrunch.com)** - Discusses agent architectures.\n"
             "2. **[ArXiv: Multi-Agent Collaboration Graphs](https://arxiv.org)** - Deep mathematical overview of LangGraph nodes.\n"
-            "3. **[OpenAI Blog: GPT-4o Metrics](https://openai.com)** - Benchmarks on structured output APIs.\n"
+            "3. **[OpenAI Blog: Groq Metrics](https://openai.com)** - Benchmarks on structured output APIs.\n"
             "4. **[Hacker News: RAG best practices](https://ycombinator.com)** - Focuses on reciprocal rank fusion.\n\n"
             "**Summary of Findings:**\n"
             "Enterprise workflows are increasingly adopting multi-agent orchestration frameworks (like LangGraph and CrewAI) because they provide state preservation, cyclical logic loops, and structured fallback paths. This is a significant improvement over simple linear chains, which tend to break when encountering ambiguous inputs.\n\n"
@@ -175,7 +175,7 @@ def stream_mock_response(messages: List[Dict[str, str]], model_name: str) -> Gen
         response_text = (
             "I have drafted the outline for your **Enterprise Intelligence Audit Report**:\n\n"
             "1. **Executive Summary**: Analysis of AI adoption costs.\n"
-            "2. **Model Efficiency Comparison**: Tokens per dollar calculations for Claude-3, GPT-4, and Gemini.\n"
+            "2. **Model Efficiency Comparison**: Tokens per dollar calculations for Gemini and Groq.\n"
             "3. **Agent Efficiency Assessment**: Speed vs accuracy ratio.\n"
             "4. **Actionable Recommendations**: Deploying hybrid search nodes locally.\n\n"
             "Would you like me to export this as a professional **PDF**, **Word Document (DOCX)**, or **PowerPoint Pitch Deck (PPTX)**? You can click the **Generate Report** action in the workspace panel."

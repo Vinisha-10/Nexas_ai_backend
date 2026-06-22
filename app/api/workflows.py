@@ -77,7 +77,7 @@ def run_workflow_pipeline(
             step_log = "OCR Vision Model parsed 4 pages of tabular financials."
             step_output = {"parsed_text_length": 14200}
         elif "translate" in node_type:
-            step_log = "Translated text content to Spanish language using GPT-4o."
+            step_log = "Translated text content to Spanish language using Groq."
             step_output = {"characters_translated": 8500}
         elif "summarize" in node_type or "analyze" in node_type:
             step_log = "Writer Agent completed Markdown Summary output."
